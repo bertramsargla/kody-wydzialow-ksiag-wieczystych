@@ -1,5 +1,7 @@
 # Kody wydziałów ksiąg wieczystych i sądy prowadzące księgi wieczyste według gmin
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25397616.svg)](https://doi.org/10.5281/zenodo.25397616)
+
 *English version below.*
 
 Zestawienie w formacie CSV:
