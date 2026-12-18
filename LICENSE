@@ -1,0 +1,25 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright 2026 BSI OÜ (kwadres.pl)
+
+The data files in this repository (data/*.csv) and their documentation are
+licensed under the Creative Commons Attribution 4.0 International License.
+
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary (Polish): https://creativecommons.org/licenses/by/4.0/deed.pl
+Summary (English): https://creativecommons.org/licenses/by/4.0/deed.en
+
+Attribution: "kwadres.pl (BSI OÜ), Kody wydziałów ksiąg wieczystych i sądy
+prowadzące księgi wieczyste według gmin, CC BY 4.0,
+https://kwadres.pl/kody-wydzialow-ksiag-wieczystych"
+
+Upstream data: TERYT codes and names of gminas, counties and voivodeships come
+from the National Register of Boundaries (PRG) of the Head Office of Geodesy
+and Cartography (GUGiK), https://dane.gov.pl/pl/dataset/726, CC BY 4.0.
+"Opracowano na podstawie materiałów państwowego zasobu geodezyjnego
+i kartograficznego."
+
+The court assignments and department codes are taken from regulations of the
+Minister of Justice published in Dziennik Ustaw. Normative acts are not subject
+to copyright (art. 4 pkt 1 of the Polish Act of 4 February 1994 on copyright
+and related rights).

@@ -1,0 +1,357 @@
+{
+  "profile": "tabular-data-package",
+  "name": "kody-wydzialow-ksiag-wieczystych",
+  "id": "https://kwadres.pl/kody-wydzialow-ksiag-wieczystych",
+  "title": "Kody wydziałów ksiąg wieczystych i sądy prowadzące księgi wieczyste według gmin / Polish land register department codes and competent district courts by gmina",
+  "description": "Land register department codes of Poland with their courts, the court keeping land registers for each gmina and Warsaw district, and check-digit character values. Law as of 18 December 2026; valid until 31 December 2026.",
+  "version": "2026.12.18",
+  "created": "2026-12-18T00:00:00Z",
+  "homepage": "https://kwadres.pl/kody-wydzialow-ksiag-wieczystych",
+  "keywords": [
+    "księgi wieczyste",
+    "land register",
+    "kody wydziałów",
+    "sądy rejonowe",
+    "TERYT",
+    "gminy",
+    "Poland"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "kwadres.pl (BSI OÜ)",
+      "email": "info@kwadres.pl",
+      "path": "https://kwadres.pl",
+      "role": "author"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Państwowy rejestr granic i powierzchni jednostek podziałów terytorialnych kraju (PRG), GUGiK, CC BY 4.0",
+      "path": "https://dane.gov.pl/pl/dataset/726"
+    }
+  ],
+  "resources": [
+    {
+      "name": "kw_department_codes",
+      "path": "data/kw_department_codes.csv",
+      "profile": "tabular-data-resource",
+      "title": "Kody wydziałów ksiąg wieczystych / Land register department codes",
+      "description": "348 department codes from annex 1 of the Minister of Justice regulation (Dz.U. 2016 poz. 463; annex repealed on 5 August 2017 by Dz.U. 2017 poz. 1500, codes still used in land register numbers), each with its current district, regional and appeal court. The codes belong to 303 of the 304 district courts that keep land registers; the District Court in Czeladź has no code.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 48147,
+      "hash": "sha256:499b18348c177438d563c501a7731c6015198876e1cdd4f2f62e050cc3c2ea18",
+      "dialect": {
+        "delimiter": ",",
+        "header": true,
+        "quoteChar": "\""
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "code",
+            "type": "string",
+            "title": "kod wydziału",
+            "description": "Four-character department code: two letters, a digit, a letter.",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "pattern": "^[A-PR-UW-Z]{2}[0-9][A-PR-UW-Z]$"
+            }
+          },
+          {
+            "name": "district_court",
+            "type": "string",
+            "title": "sąd rejonowy",
+            "description": "District court the department belongs to, named as in the current court-area regulation (Dz.U. 2026 poz. 492).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "regional_court",
+            "type": "string",
+            "title": "sąd okręgowy",
+            "description": "Regional court whose area includes the district court (current).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "appeal_court",
+            "type": "string",
+            "title": "sąd apelacyjny",
+            "description": "Court of appeal whose area includes the regional court (current).",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "annex_row",
+            "type": "integer",
+            "title": "lp. w wykazie",
+            "description": "Row number in the official code list (1-348).",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1,
+              "maximum": 348
+            }
+          },
+          {
+            "name": "annex_department",
+            "type": "string",
+            "title": "wydział w wykazie",
+            "description": "Department as described in the official list, prefixed with \"Sąd Rejonowy\"."
+          },
+          {
+            "name": "is_branch",
+            "type": "boolean",
+            "title": "wydział zamiejscowy",
+            "description": "true when the list describes the department as a branch department (wydział zamiejscowy)."
+          },
+          {
+            "name": "annex_printed_code",
+            "type": "string",
+            "title": "kod w druku",
+            "description": "The code as printed in the official text, filled only where a misprint was corrected."
+          }
+        ],
+        "primaryKey": [
+          "code"
+        ]
+      }
+    },
+    {
+      "name": "kw_courts_by_gmina",
+      "path": "data/kw_courts_by_gmina.csv",
+      "profile": "tabular-data-resource",
+      "title": "Sądy prowadzące księgi wieczyste według gmin / Land register courts by gmina",
+      "description": "District court keeping land registers for each of the 2,479 gminas, with its regional and appeal court and its department codes.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 373112,
+      "hash": "sha256:1b8a14cb5ee471b8c769503bc6bbbd228768b322be8e8b37cfeb4611b568731f",
+      "dialect": {
+        "delimiter": ",",
+        "header": true,
+        "quoteChar": "\""
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "teryt",
+            "type": "string",
+            "title": "kod TERYT gminy",
+            "description": "Seven-character TERYT code: voivodeship (2), county (2), gmina (2), type (1 urban, 2 rural, 3 urban-rural).",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "pattern": "^[0-9]{6}[123]$"
+            }
+          },
+          {
+            "name": "gmina",
+            "type": "string",
+            "title": "gmina",
+            "description": "Gmina name as in PRG.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "gmina_type",
+            "type": "string",
+            "title": "rodzaj gminy",
+            "description": "Gmina type.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "gmina miejska",
+                "gmina wiejska",
+                "gmina miejsko-wiejska"
+              ]
+            }
+          },
+          {
+            "name": "county",
+            "type": "string",
+            "title": "powiat",
+            "description": "County (powiat) or city with county rights.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "voivodeship",
+            "type": "string",
+            "title": "województwo",
+            "description": "Voivodeship.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "district_court",
+            "type": "string",
+            "title": "sąd rejonowy",
+            "description": "District court keeping the land registers for the gmina; two courts separated by \" | \" for Lublin.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "regional_court",
+            "type": "string",
+            "title": "sąd okręgowy",
+            "description": "Regional court of that district court.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "appeal_court",
+            "type": "string",
+            "title": "sąd apelacyjny",
+            "description": "Court of appeal of that regional court.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "department_codes",
+            "type": "string",
+            "title": "kody wydziałów",
+            "description": "All department codes of the court(s), space-separated; empty for the District Court in Czeladź."
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "title": "uwagi",
+            "description": "Exceptions and changes from 1 January 2027 (English)."
+          }
+        ],
+        "primaryKey": [
+          "teryt"
+        ]
+      }
+    },
+    {
+      "name": "kw_warsaw_districts",
+      "path": "data/kw_warsaw_districts.csv",
+      "profile": "tabular-data-resource",
+      "title": "Kody wydziałów dla dzielnic Warszawy / Department codes for Warsaw districts",
+      "description": "Department code of the District Court for Warszawa-Mokotów for each of the 18 Warsaw districts.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1316,
+      "hash": "sha256:808dbaac141356224f470d9e37de4d456d84bea312169efd588b4154141122c9",
+      "dialect": {
+        "delimiter": ",",
+        "header": true,
+        "quoteChar": "\""
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "teryt",
+            "type": "string",
+            "title": "kod TERYT dzielnicy",
+            "description": "Seven-character TERYT code of the district (type 8).",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "pattern": "^1465[0-9]{2}8$"
+            }
+          },
+          {
+            "name": "district",
+            "type": "string",
+            "title": "dzielnica",
+            "description": "District name.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "district_court",
+            "type": "string",
+            "title": "sąd rejonowy",
+            "description": "District court keeping the land registers.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "department_code",
+            "type": "string",
+            "title": "kod wydziału",
+            "description": "Department code for the district.",
+            "constraints": {
+              "required": true,
+              "pattern": "^WA[1-6]M$"
+            }
+          }
+        ],
+        "primaryKey": [
+          "teryt"
+        ]
+      }
+    },
+    {
+      "name": "kw_check_digit_values",
+      "path": "data/kw_check_digit_values.csv",
+      "profile": "tabular-data-resource",
+      "title": "Wartości znaków cyfry kontrolnej / Check-digit character values",
+      "description": "Value of each character used to compute the land register number check digit (weights 1,3,7 repeated over 12 characters; sum modulo 10).",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 176,
+      "hash": "sha256:c4a5183ff5c914afa4f0cda7ef736855507620ef94029e6a4b71c79b35a59688",
+      "dialect": {
+        "delimiter": ",",
+        "header": true,
+        "quoteChar": "\""
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "character",
+            "type": "string",
+            "title": "znak",
+            "description": "Digit 0-9 or a letter used in department codes (Q and V are not used).",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "value",
+            "type": "integer",
+            "title": "wartość",
+            "description": "Value of the character in the check-digit sum.",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 33
+            }
+          }
+        ],
+        "primaryKey": [
+          "character"
+        ]
+      }
+    }
+  ]
+}
