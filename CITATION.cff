@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this dataset, please cite it as below."
 type: dataset
 title: "Kody wydziałów ksiąg wieczystych i sądy prowadzące księgi wieczyste według gmin / Polish land register department codes and competent district courts by gmina"
-version: "2026.12.18"
-date-released: "2026-12-18"
+version: "2026.12.19"
+date-released: "2026-12-19"
 license: CC-BY-4.0
 authors:
   - name: "kwadres.pl (BSI OÜ)"
@@ -11,13 +11,15 @@ authors:
     website: "https://kwadres.pl"
 url: "https://kwadres.pl/kody-wydzialow-ksiag-wieczystych"
 abstract: >-
-  The 348 land register (księgi wieczyste) department codes of Poland with
-  their district, regional and appeal courts; the district court that keeps
-  land registers for each of the 2,479 gminas and for the 18 districts of
-  Warsaw; and the character values of the land register number check digit.
-  304 district courts keep land registers; 303 of them have a code on the
-  list, and the District Court in Czeladź has none.
-  Law as of 18 December 2026; valid until 31 December 2026.
+  The 342 land register (księgi wieczyste) department codes of Poland on
+  the list in force (annex 1 to the Minister of Justice regulation of
+  15 February 2016, consolidated text Dz.U. 2026 poz. 1512) and 7 former
+  codes of abolished branch departments, with their district, regional and
+  appeal courts; the district court that keeps land registers for each of
+  the 2,479 gminas and for the 18 districts of Warsaw; and the character
+  values of the land register number check digit. Each of the 304 district
+  courts that keep land registers has a code on the list.
+  Law as of 19 December 2026; valid until 31 December 2026.
 keywords:
   - księgi wieczyste
   - land register

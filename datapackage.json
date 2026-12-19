@@ -3,9 +3,9 @@
   "name": "kody-wydzialow-ksiag-wieczystych",
   "id": "https://kwadres.pl/kody-wydzialow-ksiag-wieczystych",
   "title": "Kody wydziałów ksiąg wieczystych i sądy prowadzące księgi wieczyste według gmin / Polish land register department codes and competent district courts by gmina",
-  "description": "Land register department codes of Poland with their courts, the court keeping land registers for each gmina and Warsaw district, and check-digit character values. Law as of 18 December 2026; valid until 31 December 2026.",
-  "version": "2026.12.18",
-  "created": "2026-12-18T00:00:00Z",
+  "description": "Land register department codes of Poland (the list in force and former codes of abolished branch departments) with their courts, the court keeping land registers for each gmina and Warsaw district, and check-digit character values. Law as of 19 December 2026; valid until 31 December 2026.",
+  "version": "2026.12.19",
+  "created": "2026-12-19T00:00:00Z",
   "homepage": "https://kwadres.pl/kody-wydzialow-ksiag-wieczystych",
   "keywords": [
     "księgi wieczyste",
@@ -43,12 +43,12 @@
       "path": "data/kw_department_codes.csv",
       "profile": "tabular-data-resource",
       "title": "Kody wydziałów ksiąg wieczystych / Land register department codes",
-      "description": "348 department codes from annex 1 of the Minister of Justice regulation (Dz.U. 2016 poz. 463; annex repealed on 5 August 2017 by Dz.U. 2017 poz. 1500, codes still used in land register numbers), each with its current district, regional and appeal court. The codes belong to 303 of the 304 district courts that keep land registers; the District Court in Czeladź has no code.",
+      "description": "349 department codes, each with its current district, regional and appeal court. 342 codes are on the list in force: annex 1 to the Minister of Justice regulation of 15 February 2016 on land registers in the ICT system (consolidated text Dz.U. 2026 poz. 1512; wording from 1 July 2026 by Dz.U. 2026 poz. 740). They belong to all 304 district courts that keep land registers. 7 former codes of abolished branch departments come from annex 1 of the 2003 regulation (Dz.U. 2016 poz. 463; annex repealed on 5 August 2017 by Dz.U. 2017 poz. 1500); registers numbered in those departments keep the code.",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 48147,
-      "hash": "sha256:499b18348c177438d563c501a7731c6015198876e1cdd4f2f62e050cc3c2ea18",
+      "bytes": 51703,
+      "hash": "sha256:301af9721358bc4ac240dc79fd0c57903ebdd2a4c2c11494cfbf617744c17668",
       "dialect": {
         "delimiter": ",",
         "header": true,
@@ -97,10 +97,9 @@
           {
             "name": "annex_row",
             "type": "integer",
-            "title": "lp. w wykazie",
-            "description": "Row number in the official code list (1-348).",
+            "title": "lp. w wykazie z 2003 r.",
+            "description": "Row number in the 2003 code list (Dz.U. 2016 poz. 463), 1-348; empty for SO1C, which that list does not contain.",
             "constraints": {
-              "required": true,
               "unique": true,
               "minimum": 1,
               "maximum": 348
@@ -110,7 +109,7 @@
             "name": "annex_department",
             "type": "string",
             "title": "wydział w wykazie",
-            "description": "Department as described in the official list, prefixed with \"Sąd Rejonowy\"."
+            "description": "Department as described in the 2003 list (for SO1C: in the list in force), prefixed with \"Sąd Rejonowy\"."
           },
           {
             "name": "is_branch",
@@ -122,7 +121,22 @@
             "name": "annex_printed_code",
             "type": "string",
             "title": "kod w druku",
-            "description": "The code as printed in the official text, filled only where a misprint was corrected."
+            "description": "The code as printed in the 2003 list, filled only where that list has a misprint (the list in force prints the code correctly)."
+          },
+          {
+            "name": "in_current_list",
+            "type": "boolean",
+            "title": "w obowiązującym wykazie",
+            "description": "true when the code is in annex 1 to the regulation of 15 February 2016 as in force on 19 December 2026 (Dz.U. 2026 poz. 1512); false for the 7 former codes.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "title": "uwagi",
+            "description": "For former codes: since when the code is not on the list and which act left it out; for SO1C: since when it is on the list (English)."
           }
         ],
         "primaryKey": [
@@ -135,12 +149,12 @@
       "path": "data/kw_courts_by_gmina.csv",
       "profile": "tabular-data-resource",
       "title": "Sądy prowadzące księgi wieczyste według gmin / Land register courts by gmina",
-      "description": "District court keeping land registers for each of the 2,479 gminas, with its regional and appeal court and its department codes.",
+      "description": "District court keeping land registers for each of the 2,479 gminas, with its regional and appeal court, its department codes on the list in force and its former department codes.",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 373112,
-      "hash": "sha256:1b8a14cb5ee471b8c769503bc6bbbd228768b322be8e8b37cfeb4611b568731f",
+      "bytes": 375360,
+      "hash": "sha256:9efbaea157917c76176cfc4873c0d322d13e6b1d9122433e8485062b361b7880",
       "dialect": {
         "delimiter": ",",
         "header": true,
@@ -231,7 +245,13 @@
             "name": "department_codes",
             "type": "string",
             "title": "kody wydziałów",
-            "description": "All department codes of the court(s), space-separated; empty for the District Court in Czeladź."
+            "description": "Department codes of the court(s) on the list in force, space-separated."
+          },
+          {
+            "name": "former_department_codes",
+            "type": "string",
+            "title": "dawne kody wydziałów",
+            "description": "Codes of the court's abolished branch departments that are not on the list in force, space-separated; registers numbered there keep the code."
           },
           {
             "name": "note",
